@@ -276,13 +276,6 @@ function show_infobox() {
     
         html, body { background: #000 !important; margin: 0; overflow: hidden; }
         body.tv canvas.emscripten { width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; }
-        /* Phones held upright: ask for sideways. Taps still pass through to the game. */
-        #turn { display: none; }
-        @media (orientation: portrait) and (pointer: coarse) {
-            #turn { display: flex; position: fixed; inset: 0; z-index: 1000000; align-items: center; justify-content: center;
-                    background: rgba(0,0,0,.85); color: #ffd23f; font: bold 22px arial; text-align: center; padding: 24px; pointer-events: none; }
-        }
-        #transfer { position: fixed; top: 8px; left: 0; right: 0; z-index: 999998; }
     </style>
 
     <script>
@@ -323,7 +316,6 @@ height="720px"
     </canvas>
 
     <div id="infobox">Loading, please wait ...</div>
-    <div id="turn">Turn your phone sideways to play</div>
 
     <div id=html></div>
 
@@ -395,7 +387,7 @@ frameborder="1"
 
         pyconsole.hidden = debug_hidden
         system.hidden = debug_hidden
-        transfer.hidden = false   // show download progress; the game hides it once loaded
+        transfer.hidden = debug_hidden
         info.hidden = debug_hidden
         box.hidden =  debug_hidden
 
