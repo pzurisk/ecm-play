@@ -273,6 +273,9 @@ function show_infobox() {
            right: 10px;
            border: 1px solid black;
         }
+    
+        html, body { background: #000 !important; margin: 0; overflow: hidden; }
+        body.tv canvas.emscripten { width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; }
     </style>
 
     <script>
@@ -288,7 +291,7 @@ function show_infobox() {
 
 </head>
 
-<body>
+<body onload="if(location.search.indexOf('tv=1')>-1)document.body.classList.add('tv')">
 
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->
