@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chad Golf Online</title>
+<style>
+  body { background: #111; color: #f4e9d8; font: 18px/1.4 system-ui, sans-serif; margin: 0; padding: 28px 20px; text-align: center; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  p { color: #c9bca8; margin: 8px 0 20px; }
+  button, a.btn { display: block; width: 100%; max-width: 360px; margin: 12px auto; padding: 16px; font-size: 19px; border: 0;
+    border-radius: 14px; background: #e0a43a; color: #1a1205; font-weight: 700; text-decoration: none; box-sizing: border-box; }
+  button.alt { background: #3a3346; color: #f4e9d8; }
+  #step2 { display: none; }
+  code { font-size: 22px; letter-spacing: 3px; color: #ffd36b; }
+</style>
+</head>
+<body>
+<h1>Chad Golf Online</h1>
+<div id="step1">
+  <p>Play from two phones, anywhere. Who are you?</p>
+  <button onclick="make('billy')">I'm Billy</button>
+  <button onclick="make('mel')">I'm Mel</button>
+</div>
+<div id="step2">
+  <p>Room <code id="code"></code></p>
+  <p>1. Send this link to <b id="them"></b>.</p>
+  <button id="share" onclick="share()">Send the link</button>
+  <p>2. Then start the round. You set it up, the turns sync from there.</p>
+  <a class="btn" id="go" href="#">Start my game</a>
+</div>
+<script>
+  var link = '';
+  function make(me) {
+    var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = '';
+    var r = new Uint32Array(8); crypto.getRandomValues(r);
+    for (var i = 0; i < 8; i++) code += a[r[i] % a.length];
+    var them = me === 'billy' ? 'mel' : 'billy';
+    var base = location.href.replace(/online\.html.*$/, 'index.html');
+    link = base + '?room=' + code + '&me=' + them;
+    document.getElementById('code').textContent = code;
+    document.getElementById('them').textContent = them === 'mel' ? 'Mel' : 'Billy';
+    document.getElementById('go').href = base + '?room=' + code + '&me=' + me + '&host=1';
+    document.getElementById('step1').style.display = 'none';
+    document.getElementById('step2').style.display = 'block';
+  }
+  function share() {
+    var text = "Golf? Tap to play me: " + link;
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
+    navigator.clipboard.writeText(link).then(function () {
+      document.getElementById('share').textContent = 'Link copied, paste it in a text';
+    });
+  }
+</script>
+</body>
+</html>
